@@ -11,9 +11,25 @@ const ListaPilotosPage = () => {
     },
   ]);
 
+  const [newPiloto, setNewPiloto] = useState({
+    nombre: "",
+    origen: "",
+    vehiculo: "",
+  });
+
   const [mode, setMode] = useState("LIST");
   const handleDelete = (id) => {
     setPilotos(pilotos.filter((piloto) => piloto.id !== id));
+  };
+  const handleSave = () => {
+    setPilotos([...pilotos, { id: Date.now(), ...newPiloto }]);
+    setNewPiloto({ nombre: "", origen: "", vehiculo: "" });
+    setMode("LIST");
+  };
+
+  const handleCancel = () => {
+    setNewPiloto({ nombre: "", origen: "", vehiculo: "" });
+    setMode("LIST");
   };
   return (
     <div>
@@ -30,7 +46,16 @@ const ListaPilotosPage = () => {
             ))}
           </ul>
         </>
-      )}{" "}
+      )}
+      {mode === "CREATE" && (
+        <>
+          <input type="text" placeholder="nombre" value={newPiloto.nombre} onChange={(e) => setNewPiloto({ ...newPiloto, nombre: e.target.value })} />
+          <input type="text" placeholder="origen" value={newPiloto.origen} onChange={(e) => setNewPiloto({ ...newPiloto, origen: e.target.value })} />
+          <input type="text" placeholder="vehiculo" value={newPiloto.vehiculo} onChange={(e) => setNewPiloto({ ...newPiloto, vehiculo: e.target.value })} />
+          <button onClick={handleSave}>Save</button>
+          <button onClick={handleCancel}>Cancel</button>
+        </>
+      )}
     </div>
   );
 };
